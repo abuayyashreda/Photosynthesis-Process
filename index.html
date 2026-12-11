@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="رحلة تفاعلية داخل عالم البناء الضوئي: محاكاة، تجارب، واختبار معلومات" />
+  <title>رحلة داخل عالم البناء الضوئي 🌱</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+
+  <!-- ===== Loader ===== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-leaf">
+        <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+          <path class="loader-leaf-path" d="M32 56C14 48 8 30 12 12c18-4 36 2 40 20-8 20-12 24-20 24z" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path class="loader-leaf-vein" d="M32 56C30 40 28 28 20 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="loader-text">نُجهّز رحلتك الخضراء…</p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" aria-label="العودة إلى الرئيسية">
+        <span class="nav-logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 22C6 19 3 13 5 5c8-2 15 1 17 9-4 8-7 8-10 8z" fill="currentColor" opacity=".9"/><path d="M12 22c-1-7 0-12 4-17" fill="none" stroke="#0b2818" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="nav-logo-text">البناء الضوئي</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+        <li><a href="#discover" class="nav-link">اكتشف العملية</a></li>
+        <li><a href="#simulator" class="nav-link">محاكاة البناء الضوئي</a></li>
+        <li><a href="#factors" class="nav-link">غياب العوامل</a></li>
+        <li><a href="#timeline" class="nav-link">ماذا لو توقفت العملية؟</a></li>
+        <li><a href="#anatomy" class="nav-link">أجزاء النبات</a></li>
+        <li><a href="#quiz" class="nav-link">اختبر معلوماتك</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <header class="hero" id="home">
+      <div class="hero-sky" aria-hidden="true">
+        <div class="sun">
+          <div class="sun-core"></div>
+          <div class="sun-rays">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="light-beams" aria-hidden="true">
+          <div class="beam beam-1"></div>
+          <div class="beam beam-2"></div>
+          <div class="beam beam-3"></div>
+        </div>
+        <div class="bubbles" id="heroBubbles" aria-hidden="true"></div>
+        <div class="particles" id="heroParticles" aria-hidden="true"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-badge reveal">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22C6 19 3 13 5 5c8-2 15 1 17 9-4 8-7 8-10 8z" fill="currentColor"/></svg>
+          تجربة علمية تفاعلية
+        </span>
+        <h1 class="hero-title reveal">رحلة داخل عالم <em>البناء الضوئي</em></h1>
+        <p class="hero-subtitle reveal">كيف تصنع النباتات غذاءها وتحافظ على توازن الحياة على كوكب الأرض؟</p>
+        <div class="hero-actions reveal">
+          <a href="#discover" class="btn btn-primary btn-lg">
+            <span>ابدأ الرحلة</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#factors" class="btn btn-ghost btn-lg">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 3h6M10 3v5.5L4.8 17A3 3 0 0 0 7.5 21.5h9a3 3 0 0 0 2.7-4.5L14 8.5V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>اكتشف التجارب</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-plant" aria-hidden="true">
+        <div class="hero-pot"></div>
+        <div class="hero-stem"></div>
+        <div class="hero-leaf hero-leaf-1">
+          <svg viewBox="0 0 64 64"><path d="M32 56C14 48 8 30 12 12c18-4 36 2 40 20-8 20-12 24-20 24z" fill="currentColor"/></svg>
+        </div>
+        <div class="hero-leaf hero-leaf-2">
+          <svg viewBox="0 0 64 64"><path d="M32 56C14 48 8 30 12 12c18-4 36 2 40 20-8 20-12 24-20 24z" fill="currentColor"/></svg>
+        </div>
+        <div class="hero-leaf hero-leaf-3">
+          <svg viewBox="0 0 64 64"><path d="M32 56C14 48 8 30 12 12c18-4 36 2 40 20-8 20-12 24-20 24z" fill="currentColor"/></svg>
+        </div>
+        <div class="hero-leaf hero-leaf-4">
+          <svg viewBox="0 0 64 64"><path d="M32 56C14 48 8 30 12 12c18-4 36 2 40 20-8 20-12 24-20 24z" fill="currentColor"/></svg>
+        </div>
+        <div class="hero-leaf hero-leaf-5">
+          <svg viewBox="0 0 64 64"><path d="M32 56C14 48 8 30 12 12c18-4 36 2 40 20-8 20-12 24-20 24z" fill="currentColor"/></svg>
+        </div>
+        <div class="hero-bud"></div>
+      </div>
+
+      <a href="#discover" class="scroll-indicator" aria-label="انتقل إلى الأسفل">
+        <span class="scroll-mouse"><span class="scroll-wheel"></span></span>
+        <span class="scroll-text">مرّر للأسفل</span>
+      </a>
+    </header>
+
+    <!-- ===== Discover ===== -->
+    <section class="section section-discover" id="discover" aria-labelledby="discoverTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">الأساسيات</span>
+          <h2 class="section-title" id="discoverTitle">ما هي عملية البناء الضوئي؟</h2>
+          <p class="section-lead">عملية سحرية حقيقية تحدث داخل كل ورقة خضراء: النبات يحوّل ضوء الشمس وطاقةً مخزّنة في غذاءٍ يُغذّي الحياة كلها. اضغط على كل بطاقة لاكتشاف دورها.</p>
+        </div>
+
+        <div class="equation-card reveal" aria-label="المعادلة العلمية للبناء الضوئي">
+          <h3 class="equation-title">المعادلة الموزونة للبناء الضوئي</h3>
+          <div class="equation">
+            <div class="eq-group">
+              <span class="eq-chip eq-co2">6CO₂</span>
+              <span class="eq-label">ثاني أكسيد الكربون</span>
+            </div>
+            <span class="eq-plus">+</span>
+            <div class="eq-group">
+              <span class="eq-chip eq-water">6H₂O</span>
+              <span class="eq-label">ماء</span>
+            </div>
+            <span class="eq-plus">+</span>
+            <div class="eq-group">
+              <span class="eq-chip eq-light">طاقة ضوئية</span>
+              <span class="eq-label">من الشمس</span>
+            </div>
+            <span class="eq-arrow" aria-hidden="true">
+              <svg viewBox="0 0 80 24" width="80" height="24"><path d="M2 12h64M58 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="eq-arrow-note">بدعم الكلوروفيل</span>
+            </span>
+            <div class="eq-group">
+              <span class="eq-chip eq-glucose">C₆H₁₂O₆</span>
+              <span class="eq-label">جلوكوز (سكر)</span>
+            </div>
+            <span class="eq-plus">+</span>
+            <div class="eq-group">
+              <span class="eq-chip eq-o2">6O₂</span>
+              <span class="eq-label">أكسجين</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="inputs-outputs reveal">
+          <div class="io-column">
+            <h3 class="io-heading io-heading-in">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              ما يحتاجه النبات
+            </h3>
+            <button class="io-card" type="button" data-io="light">
+              <span class="io-icon io-icon-light" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="io-name">ضوء الشمس</span>
+              <span class="io-desc">مصدر الطاقة الذي يشغّل العملية بأكملها</span>
+              <span class="io-more">اضغط للتفاصيل</span>
+            </button>
+            <button class="io-card" type="button" data-io="water">
+              <span class="io-icon io-icon-water" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 1 1-13 0C5.5 10 12 3 12 3z" fill="currentColor"/></svg>
+              </span>
+              <span class="io-name">الماء</span>
+              <span class="io-desc">يمتصّه من التربة عبر الجذور ويصعد إلى الأوراق</span>
+              <span class="io-more">اضغط للتفاصيل</span>
+            </button>
+            <button class="io-card" type="button" data-io="co2">
+              <span class="io-icon io-icon-co2" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="9" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="9" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="15.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              </span>
+              <span class="io-name">ثاني أكسيد الكربون</span>
+              <span class="io-desc">غاز يدخل من الهواء عبر ثغور الورقة الصغيرة</span>
+              <span class="io-more">اضغط للتفاصيل</span>
+            </button>
+          </div>
+          <div class="io-column">
+            <h3 class="io-heading io-heading-out">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20V8m0 12 5-5m-5 5-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              ما ينتجه النبات
+            </h3>
+            <button class="io-card" type="button" data-io="glucose">
+              <span class="io-icon io-icon-glucose" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 3l7 4v10l-7 4-7-4V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>
+              </span>
+              <span class="io-name">الجلوكوز (السكر)</span>
+              <span class="io-desc">غذاء النبات وطاقته لبناء أنسجته والنمو</span>
+              <span class="io-more">اضغط للتفاصيل</span>
+            </button>
+            <button class="io-card" type="button" data-io="o2">
+              <span class="io-icon io-icon-o2" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+              </span>
+              <span class="io-name">الأكسجين</span>
+              <span class="io-desc">الغاز الذي يطلقه النبات ونحتاجه لكل نفس نأخذه</span>
+              <span class="io-more">اضغط للتفاصيل</span>
+            </button>
+            <div class="io-fact" role="note">
+              <strong>هل تعلم؟</strong>
+              <p>النبات يخزّن الجلوكوز الزائد على شكل نشا، ويحوّله لاحقاً إلى طاقة عند الحاجة — تماماً كما نخزّن نحن الطعام!</p>
+            </div>
+          </div>
+        </div>
+        <div class="io-detail reveal" id="ioDetail" hidden>
+          <button class="io-detail-close" type="button" aria-label="إغلاق التفاصيل">&times;</button>
+          <h3 id="ioDetailTitle"></h3>
+          <p id="ioDetailText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Simulator ===== -->
+    <section class="section section-simulator" id="simulator" aria-labelledby="simTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">محاكاة تفاعلية</span>
+          <h2 class="section-title" id="simTitle">مختبر البناء الضوئي</h2>
+          <p class="section-lead">تحكّم بالعوامل الثلاثة الأساسية وشاهد كيف يتغيّر معدل البناء الضوئي — العامل الأقل توفراً هو الذي يحدّد السرعة!</p>
+        </div>
+
+        <p class="sim-note reveal" role="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.5M12 11.5V16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          هذه محاكاة تعليمية مبسّطة لأغراض الشرح، وليست قياساً مختبرياً دقيقاً.
+        </p>
+
+        <div class="sim-layout reveal">
+          <div class="sim-stage" id="simStage">
+            <div class="sim-sun" id="simSun" aria-hidden="true"></div>
+            <div class="sim-rays" id="simRays" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="sim-bubbles" id="simBubbles" aria-hidden="true"></div>
+            <div class="sim-plant" id="simPlant" aria-hidden="true">
+              <div class="sim-pot"></div>
+              <div class="sim-stem"></div>
+              <div class="sim-leaf sim-leaf-1"></div>
+              <div class="sim-leaf sim-leaf-2"></div>
+              <div class="sim-leaf sim-leaf-3"></div>
+              <div class="sim-leaf sim-leaf-4"></div>
+              <div class="sim-leaf sim-leaf-5"></div>
+              <div class="sim-flower"></div>
+            </div>
+            <div class="sim-status" id="simStatus">النبات سليم ونشيط</div>
+          </div>
+
+          <div class="sim-panel">
+            <div class="sim-control" data-factor="light">
+              <div class="sim-control-head">
+                <span class="sim-control-icon sim-icon-light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <label for="sliderLight">شدة ضوء الشمس</label>
+                <span class="sim-control-value" id="valLight">متوسط</span>
+              </div>
+              <input type="range" id="sliderLight" min="0" max="2" step="1" value="1" aria-label="شدة ضوء الشمس: منخفض، متوسط، مرتفع" />
+              <div class="sim-scale" aria-hidden="true"><span>منخفض</span><span>متوسط</span><span>مرتفع</span></div>
+            </div>
+
+            <div class="sim-control" data-factor="water">
+              <div class="sim-control-head">
+                <span class="sim-control-icon sim-icon-water" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 1 1-13 0C5.5 10 12 3 12 3z" fill="currentColor"/></svg>
+                </span>
+                <label for="sliderWater">كمية الماء</label>
+                <span class="sim-control-value" id="valWater">متوسط</span>
+              </div>
+              <input type="range" id="sliderWater" min="0" max="2" step="1" value="1" aria-label="كمية الماء: منخفضة، متوسطة، مرتفعة" />
+              <div class="sim-scale" aria-hidden="true"><span>منخفض</span><span>متوسط</span><span>مرتفع</span></div>
+            </div>
+
+            <div class="sim-control" data-factor="co2">
+              <div class="sim-control-head">
+                <span class="sim-control-icon sim-icon-co2" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="9" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="9" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="15.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                </span>
+                <label for="sliderCO2">تركيز ثاني أكسيد الكربون</label>
+                <span class="sim-control-value" id="valCO2">متوسط</span>
+              </div>
+              <input type="range" id="sliderCO2" min="0" max="2" step="1" value="1" aria-label="تركيز ثاني أكسيد الكربون: منخفض، متوسط، مرتفع" />
+              <div class="sim-scale" aria-hidden="true"><span>منخفض</span><span>متوسط</span><span>مرتفع</span></div>
+            </div>
+
+            <div class="sim-rate">
+              <div class="sim-rate-head">
+                <span>معدل البناء الضوئي</span>
+                <span class="sim-rate-value" id="simRateValue">50%</span>
+              </div>
+              <div class="sim-rate-bar" role="img" aria-label="معدل البناء الضوئي الحالي">
+                <span id="simRateFill"></span>
+              </div>
+            </div>
+
+            <div class="sim-outputs">
+              <div class="sim-output">
+                <span class="sim-output-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l7 4v10l-7 4-7-4V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="sim-output-label">إنتاج الجلوكوز</span>
+                <div class="sim-output-bar"><span id="simGlucoseFill"></span></div>
+              </div>
+              <div class="sim-output">
+                <span class="sim-output-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+                </span>
+                <span class="sim-output-label">إنتاج الأكسجين</span>
+                <div class="sim-output-bar"><span id="simO2Fill"></span></div>
+              </div>
+            </div>
+
+            <div class="sim-feedback" id="simFeedback" role="status" aria-live="polite"></div>
+
+            <button class="btn btn-outline btn-block" type="button" id="simReset">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 5.3M4 5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              إعادة التجربة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Missing Factors ===== -->
+    <section class="section section-factors" id="factors" aria-labelledby="factorsTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">المختبر التجريبي</span>
+          <h2 class="section-title" id="factorsTitle">ماذا يحدث إذا غاب أحد عوامل البناء الضوئي؟</h2>
+          <p class="section-lead">اختر تجربة واسحب العامل من مكانه، وراقب النبات وهو يستجيب — ثم أعِد العامل ليشعر النبات بالحياة من جديد.</p>
+        </div>
+
+        <div class="lab-layout reveal">
+          <div class="lab-stage" id="labStage">
+            <div class="lab-stage-bg" aria-hidden="true"></div>
+            <div class="lab-light" id="labLight" aria-hidden="true"></div>
+            <div class="lab-water-drops" id="labWaterDrops" aria-hidden="true"></div>
+            <div class="lab-co2-molecules" id="labCO2" aria-hidden="true"></div>
+            <div class="lab-o2" id="labO2" aria-hidden="true"></div>
+            <div class="lab-chloro" id="labChloro" aria-hidden="true"></div>
+            <div class="lab-plant" id="labPlant" aria-hidden="true">
+              <div class="lab-pot"></div>
+              <div class="lab-stem"></div>
+              <div class="lab-leaf lab-leaf-1"></div>
+              <div class="lab-leaf lab-leaf-2"></div>
+              <div class="lab-leaf lab-leaf-3"></div>
+              <div class="lab-leaf lab-leaf-4"></div>
+              <div class="lab-flower"></div>
+            </div>
+            <div class="lab-tag" id="labTag">نبات سليم — كل العوامل متوفرة</div>
+          </div>
+
+          <div class="lab-controls">
+            <h3 class="lab-controls-title">اختر تجربة</h3>
+            <div class="lab-cards" role="group" aria-label="اختيار العامل المفقود">
+              <button class="lab-card" type="button" data-exp="light">
+                <span class="lab-card-icon lab-icon-light" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <span class="lab-card-body">
+                  <span class="lab-card-title">ماذا لو غاب ضوء الشمس؟</span>
+                  <span class="lab-card-sub">تجربة الظلام التام</span>
+                </span>
+              </button>
+              <button class="lab-card" type="button" data-exp="water">
+                <span class="lab-card-icon lab-icon-water" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 1 1-13 0C5.5 10 12 3 12 3z" fill="currentColor"/></svg>
+                </span>
+                <span class="lab-card-body">
+                  <span class="lab-card-title">ماذا لو انقطع الماء؟</span>
+                  <span class="lab-card-sub">تجربة الجفاف</span>
+                </span>
+              </button>
+              <button class="lab-card" type="button" data-exp="co2">
+                <span class="lab-card-icon lab-icon-co2" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="9" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="9" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="15.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                </span>
+                <span class="lab-card-body">
+                  <span class="lab-card-title">ماذا لو اختفى ثاني أكسيد الكربون؟</span>
+                  <span class="lab-card-sub">تجربة الغاز المفقود</span>
+                </span>
+              </button>
+              <button class="lab-card" type="button" data-exp="chloro">
+                <span class="lab-card-icon lab-icon-chloro" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24"><ellipse cx="12" cy="12" rx="8" ry="5.5" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-30 12 12)"/><path d="M6 17 18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span class="lab-card-body">
+                  <span class="lab-card-title">ماذا لو غاب الكلوروفيل؟</span>
+                  <span class="lab-card-sub">تجربة اللون المفقود</span>
+                </span>
+              </button>
+            </div>
+            <div class="lab-actions">
+              <button class="btn btn-secondary" type="button" id="labRestore">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                إعادة العامل المفقود
+              </button>
+              <button class="btn btn-outline" type="button" id="labReset">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 5.3M4 5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                إعادة التجربة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-result reveal" id="labResult" hidden>
+          <h3 class="lab-result-title">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            تقرير التجربة
+          </h3>
+          <div class="lab-result-grid">
+            <div class="lab-result-item">
+              <span class="lab-result-label">العامل المفقود</span>
+              <p id="resFactor"></p>
+            </div>
+            <div class="lab-result-item">
+              <span class="lab-result-label">ماذا حدث للعملية؟</span>
+              <p id="resProcess"></p>
+            </div>
+            <div class="lab-result-item">
+              <span class="lab-result-label">ماذا يحدث لإنتاج الغذاء؟</span>
+              <p id="resGlucose"></p>
+            </div>
+            <div class="lab-result-item">
+              <span class="lab-result-label">ماذا يحدث لإنتاج الأكسجين؟</span>
+              <p id="resOxygen"></p>
+            </div>
+            <div class="lab-result-item lab-result-wide">
+              <span class="lab-result-label">التفسير العلمي</span>
+              <p id="resExplain"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Timeline ===== -->
+    <section class="section section-timeline" id="timeline" aria-labelledby="timelineTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">سيناريو افتراضي</span>
+          <h2 class="section-title" id="timelineTitle">ماذا لو توقفت عملية البناء الضوئي؟</h2>
+          <p class="section-lead">تخيّل عالماً تتوقف فيه النباتات عن إنتاج غذائها وإطلاق الأكسجين… اختر مدة التوقف وراقب ماذا يحدث.</p>
+        </div>
+
+        <p class="sim-note reveal" role="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v.5M12 11.5V16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          هذا سيناريو افتراضي تعليمي لفهم أهمية العملية، وليس تنبؤاً دقيقاً بالتغيرات العالمية الفعلية. نُميّز هنا بين توقف البناء الضوئي (إنتاج الغذاء والأكسجين) وتنفس النبات (استهلاك الطاقة المخزّنة) الذي يستمر.
+        </p>
+
+        <div class="timeline-selector reveal" role="tablist" aria-label="اختيار مدة التوقف">
+          <button class="timeline-btn" type="button" role="tab" aria-selected="false" data-period="day">
+            <span class="timeline-btn-num">١</span>
+            <span class="timeline-btn-label">يوم واحد</span>
+          </button>
+          <button class="timeline-btn" type="button" role="tab" aria-selected="false" data-period="month">
+            <span class="timeline-btn-num">٣٠</span>
+            <span class="timeline-btn-label">شهر واحد</span>
+          </button>
+          <button class="timeline-btn" type="button" role="tab" aria-selected="false" data-period="year">
+            <span class="timeline-btn-num">٣٦٥</span>
+            <span class="timeline-btn-label">سنة كاملة</span>
+          </button>
+        </div>
+
+        <div class="timeline-stage reveal" id="timelineStage" data-period="none">
+          <div class="timeline-scene" aria-hidden="true">
+            <div class="tl-sun"></div>
+            <div class="tl-clouds"><span></span><span></span></div>
+            <div class="tl-ground"></div>
+            <div class="tl-tree tl-tree-1"><div class="tl-crown"></div><div class="tl-trunk"></div></div>
+            <div class="tl-tree tl-tree-2"><div class="tl-crown"></div><div class="tl-trunk"></div></div>
+            <div class="tl-tree tl-tree-3"><div class="tl-crown"></div><div class="tl-trunk"></div></div>
+            <div class="tl-bush tl-bush-1"></div>
+            <div class="tl-bush tl-bush-2"></div>
+            <div class="tl-leaf tl-leaf-1"></div>
+            <div class="tl-leaf tl-leaf-2"></div>
+            <div class="tl-animal tl-animal-1"></div>
+            <div class="tl-animal tl-animal-2"></div>
+            <div class="tl-o2-dot tl-o2-1"></div>
+            <div class="tl-o2-dot tl-o2-2"></div>
+            <div class="tl-o2-dot tl-o2-3"></div>
+          </div>
+          <div class="timeline-overlay" id="timelineOverlay">
+            <div class="timeline-prompt">
+              <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3v10M12 21a3 3 0 0 0 3-3c0-1.7-3-5-3-5s-3 3.3-3 5a3 3 0 0 0 3 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <p>اختر مدة التوقف من الأعلى لتشاهد المحاكاة</p>
+            </div>
+          </div>
+          <div class="timeline-indicators" id="timelineIndicators" hidden>
+            <div class="tl-indicator">
+              <span class="tl-indicator-label">إنتاج الغذاء</span>
+              <div class="tl-indicator-bar"><span id="tlFoodBar"></span></div>
+            </div>
+            <div class="tl-indicator">
+              <span class="tl-indicator-label">إنتاج الأكسجين</span>
+              <div class="tl-indicator-bar"><span id="tlO2Bar"></span></div>
+            </div>
+            <div class="tl-indicator">
+              <span class="tl-indicator-label">صحة النظام البيئي</span>
+              <div class="tl-indicator-bar"><span id="tlEcoBar"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-story reveal" id="timelineStory" hidden>
+          <h3 id="tlTitle"></h3>
+          <ul class="tl-points" id="tlPoints"></ul>
+          <p class="tl-caveat" id="tlCaveat"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Anatomy ===== -->
+    <section class="section section-anatomy" id="anatomy" aria-labelledby="anatomyTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">استكشاف تشريحي</span>
+          <h2 class="section-title" id="anatomyTitle">أجزاء النبات ودورها في البناء الضوئي</h2>
+          <p class="section-lead">اضغط على أي جزء من النبات لتكتشف كيف يشارك في هذه العملية المدهشة.</p>
+        </div>
+
+        <div class="anatomy-layout reveal">
+          <div class="anatomy-plant-wrap">
+            <div class="anatomy-plant" id="anatomyPlant">
+              <button class="hotspot hotspot-leaf" type="button" data-part="leaf" aria-label="الأوراق">
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-label">الأوراق</span>
+              </button>
+              <button class="hotspot hotspot-stomata" type="button" data-part="stomata" aria-label="الثغور">
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-label">الثغور</span>
+              </button>
+              <button class="hotspot hotspot-chloro" type="button" data-part="chloro" aria-label="البلاستيدات الخضراء">
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-label">البلاستيدات الخضراء</span>
+              </button>
+              <button class="hotspot hotspot-roots" type="button" data-part="roots" aria-label="الجذور">
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-label">الجذور</span>
+              </button>
+              <button class="hotspot hotspot-stem" type="button" data-part="stem" aria-label="الساق">
+                <span class="hotspot-dot"></span>
+                <span class="hotspot-label">الساق</span>
+              </button>
+
+              <div class="anatomy-svg" aria-hidden="true">
+                <svg viewBox="0 0 300 460" class="plant-svg">
+                  <defs>
+                    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#7ed957"/>
+                      <stop offset="1" stop-color="#2f9e5b"/>
+                    </linearGradient>
+                  </defs>
+                  <g class="svg-flow svg-flow-water" id="flowWater">
+                    <path d="M150 420 C150 380 150 330 150 250" fill="none" stroke="#3b82c4" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14" class="flow-line"/>
+                  </g>
+                  <g class="svg-flow" id="flowCO2">
+                    <path d="M235 160 C210 160 190 165 165 180" fill="none" stroke="#8aa0b5" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 12" class="flow-line"/>
+                  </g>
+                  <g class="svg-flow" id="flowO2">
+                    <path d="M120 150 C150 120 190 105 235 95" fill="none" stroke="#f4b942" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 12" class="flow-line"/>
+                  </g>
+                  <g class="svg-flow" id="flowSun">
+                    <path d="M60 40 L110 130" fill="none" stroke="#ffd54d" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 12" class="flow-line"/>
+                  </g>
+                  <path d="M150 420 L150 220" stroke="#3d7a3d" stroke-width="9" stroke-linecap="round" class="svg-stem"/>
+                  <path d="M150 420 C138 428 122 434 108 442 M150 420 C146 436 140 448 132 456 M150 420 C162 430 176 438 188 444 M150 420 C156 438 162 450 170 458 M150 420 C150 440 150 452 150 460" fill="none" stroke="#7a5230" stroke-width="7" stroke-linecap="round" class="svg-roots"/>
+                  <g class="svg-leaves">
+                    <path d="M150 240 C100 235 70 200 75 155 C120 150 155 180 152 235 Z" fill="url(#leafGrad)" class="svg-leaf svg-leaf-main"/>
+                    <path d="M150 280 C200 275 232 240 226 193 C180 188 146 218 149 275 Z" fill="url(#leafGrad)" class="svg-leaf"/>
+                    <path d="M150 200 C108 195 84 165 88 126 C128 122 158 148 155 196 Z" fill="url(#leafGrad)" class="svg-leaf"/>
+                    <path d="M150 320 C104 316 76 286 82 244 C126 240 158 268 155 316 Z" fill="url(#leafGrad)" class="svg-leaf"/>
+                  </g>
+                  <g class="svg-stomata" id="stomataGroup">
+                    <ellipse cx="196" cy="205" rx="4" ry="6" fill="#1d5c33"/>
+                    <ellipse cx="122" cy="215" rx="4" ry="6" fill="#1d5c33"/>
+                    <ellipse cx="178" cy="240" rx="4" ry="6" fill="#1d5c33"/>
+                    <ellipse cx="110" cy="165" rx="4" ry="6" fill="#1d5c33"/>
+                  </g>
+                  <g class="svg-chloros" id="chloroGroup">
+                    <ellipse cx="118" cy="196" rx="7" ry="4.6" fill="#1f8a4c" transform="rotate(-25 118 196)"/>
+                    <ellipse cx="136" cy="222" rx="7" ry="4.6" fill="#27a35b" transform="rotate(15 136 222)"/>
+                    <ellipse cx="196" cy="232" rx="7" ry="4.6" fill="#1f8a4c" transform="rotate(30 196 232)"/>
+                    <ellipse cx="182" cy="212" rx="7" ry="4.6" fill="#27a35b" transform="rotate(-10 182 212)"/>
+                    <ellipse cx="104" cy="150" rx="7" ry="4.6" fill="#27a35b" transform="rotate(20 104 150)"/>
+                    <ellipse cx="204" cy="258" rx="7" ry="4.6" fill="#1f8a4c" transform="rotate(-18 204 258)"/>
+                  </g>
+                  <circle cx="60" cy="34" r="16" fill="#ffd54d" class="svg-sun"/>
+                </svg>
+              </div>
+            </div>
+            <p class="anatomy-hint">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 12h8m0 0-3-3m3 3-3 3M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              الأسهم المتحركة توضح حركة الماء والغازات والضوء
+            </p>
+          </div>
+
+          <div class="anatomy-info">
+            <div class="anatomy-panels" id="anatomyPanels">
+              <article class="anatomy-panel active" data-part-panel="leaf">
+                <span class="anatomy-panel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26"><path d="M20 4C11 4 5 9 5 16c0 2 .6 3.5 1.5 4.5C8 21.5 10 22 12 22c7 0 9-9 8-18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6.5 20.5C10 15 14 11 18 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <h3>الأوراق</h3>
+                <p><strong>مصنع الغذاء الرئيسي.</strong> الورقة مبنية على شكل يلتقط أكبر قدر من ضوء الشمس، وبداخلها خلايا مليئة بالبلاستيدات الخضراء حيث تحدث عملية البناء الضوئي. مساحة الورقة الواسعة تعني مساحة أكبر لالتقاط الضوء وتبادل الغازات.</p>
+              </article>
+              <article class="anatomy-panel" data-part-panel="stomata">
+                <span class="anatomy-panel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26"><ellipse cx="12" cy="12" rx="4" ry="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v16" stroke="currentColor" stroke-width="1.6"/></svg>
+                </span>
+                <h3>الثغور</h3>
+                <p><strong>أبواب صغيرة على سطح الورقة.</strong> ثغور مجهرية تفتح وتغلق لتنظيم دخول ثاني أكسيد الكربون وخروج الأكسجين وبخار الماء. تحميها الخلايا الحارسة من فقدان الماء الزائد — توازن ذكي بين الغذاء والبقاء.</p>
+              </article>
+              <article class="anatomy-panel" data-part-panel="chloro">
+                <span class="anatomy-panel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26"><ellipse cx="12" cy="12" rx="9" ry="6" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-30 12 12)"/><path d="M6 17 18 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <h3>البلاستيدات الخضراء</h3>
+                <p><strong>مصنع الطاقة داخل الخلية.</strong> عضيات دقيقة تحتوي على الكلوروفيل، الصبغة الخضراء التي تمتص ضوء الشمس. داخل كل بلاستيدة تتحول طاقة الضوء إلى طاقة كيميائية مخزّنة في الجلوكوز — هنا بالضبط يحدث السحر.</p>
+              </article>
+              <article class="anatomy-panel" data-part-panel="roots">
+                <span class="anatomy-panel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3v8m0 0c-3 1-5 4-5 8m5-8c3 1 5 4 5 8m-5-8v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+                <h3>الجذور</h3>
+                <p><strong>محطة ضخ الماء.</strong> تمتص الماء والأملاح المعدنية من التربة وترسلها صعوداً عبر الساق إلى الأوراق. كما تثبّت النبات في التربة وتخزّن الغذاء الزائد لبعض النباتات مثل الجزر والبطاطس.</p>
+              </article>
+              <article class="anatomy-panel" data-part-panel="stem">
+                <span class="anatomy-panel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 22V4m0 0-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h3>الساق</h3>
+                <p><strong>الطريق السريع للنبات.</strong> تنقل الماء من الجذور إلى الأوراق عبر أنابيب دقيقة (الأوعية الخشبية)، وتنقل الجلوكوز المصنوع من الأوراق إلى بقية أجزاء النبات عبر الأوعية اللحائية. وتحمل الأوراق نحو الضوء.</p>
+              </article>
+            </div>
+
+            <div class="chloroplast-zoom" id="chloroplastZoom" hidden>
+              <h3>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                داخل البلاستيدة الخضراء
+              </h3>
+              <div class="chloroplast-figure" aria-hidden="true">
+                <svg viewBox="0 0 260 150" class="chloroplast-svg">
+                  <ellipse cx="130" cy="75" rx="115" ry="58" fill="#d9f2df" stroke="#2f9e5b" stroke-width="3"/>
+                  <ellipse cx="130" cy="75" rx="104" ry="47" fill="#bfe8cc"/>
+                  <g class="chloro-grana">
+                    <g transform="translate(60,55)"><ellipse rx="17" ry="8" fill="#2f9e5b"/><ellipse rx="12" ry="5" fill="#57c980"/></g>
+                    <g transform="translate(120,90)"><ellipse rx="17" ry="8" fill="#2f9e5b"/><ellipse rx="12" ry="5" fill="#57c980"/></g>
+                    <g transform="translate(180,60)"><ellipse rx="17" ry="8" fill="#2f9e5b"/><ellipse rx="12" ry="5" fill="#57c980"/></g>
+                    <g transform="translate(150,45)"><ellipse rx="13" ry="6" fill="#27a35b"/><ellipse rx="8" ry="3.6" fill="#7ed957"/></g>
+                    <g transform="translate(85,100)"><ellipse rx="13" ry="6" fill="#27a35b"/><ellipse rx="8" ry="3.6" fill="#7ed957"/></g>
+                  </g>
+                  <path d="M70 70 Q100 60 115 80" fill="none" stroke="#1d6b3c" stroke-width="2" class="chloro-connection"/>
+                  <path d="M140 82 Q160 95 168 68" fill="none" stroke="#1d6b3c" stroke-width="2" class="chloro-connection"/>
+                </svg>
+              </div>
+              <p>هنا تتجمع الصبغات الخضراء (الكلوروفيل) في بنيات تُسمى «الجرانا» لالتقاط الضوء، وتحتوي السائل الداخلي (الستروما) على الإنزيمات التي تصنع الجلوكوز من ثاني أكسيد الكربون والماء.</p>
+            </div>
+
+            <p class="anatomy-default-hint" id="anatomyDefaultHint">اختر جزءاً من النبات لعرض معلوماته هنا، وجرّب النقر على البلاستيدات الخضراء لمشاهدة تكبير مُصوَّر لها.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Quiz ===== -->
+    <section class="section section-quiz" id="quiz" aria-labelledby="quizTitle">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">التحدي الأخير</span>
+          <h2 class="section-title" id="quizTitle">اختبر معلوماتك</h2>
+          <p class="section-lead">عشرة أسئلة تقيس فهمك لرحلة البناء الضوئي — أجب عنها كلها واكسب نجومك!</p>
+        </div>
+
+        <div class="quiz-card reveal" id="quizCard">
+          <div class="quiz-start" id="quizStart">
+            <div class="quiz-start-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="46" height="46"><path d="M9 21h6m-3-3v3m-2-5.5C8 14 6 12 6 9a6 6 0 1 1 12 0c0 3-2 5-4 6.5v1h-4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>جاهز للتحدي؟</h3>
+            <p>١٠ أسئلة اختيار من متعدد، مع تغذية راجعة فورية بعد كل إجابة.</p>
+            <button class="btn btn-primary btn-lg" type="button" id="quizStartBtn">ابدأ الاختبار</button>
+          </div>
+
+          <div class="quiz-game" id="quizGame" hidden>
+            <div class="quiz-top">
+              <span class="quiz-counter" id="quizCounter">السؤال ١ من ١٠</span>
+              <span class="quiz-score" id="quizScore">النقاط: ٠</span>
+            </div>
+            <div class="quiz-progress" role="img" aria-label="تقدم الاختبار">
+              <span id="quizProgressFill"></span>
+            </div>
+            <h3 class="quiz-question" id="quizQuestion"></h3>
+            <div class="quiz-answers" id="quizAnswers" role="group" aria-label="خيارات الإجابة"></div>
+            <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden>
+              <p id="quizFeedbackText"></p>
+            </div>
+            <button class="btn btn-primary btn-block" type="button" id="quizNextBtn" hidden>السؤال التالي</button>
+          </div>
+
+          <div class="quiz-end" id="quizEnd" hidden>
+            <div class="quiz-stars" id="quizStars" aria-hidden="true"></div>
+            <h3 id="quizEndTitle"></h3>
+            <p class="quiz-end-score" id="quizEndScore"></p>
+            <p class="quiz-end-msg" id="quizEndMsg"></p>
+            <button class="btn btn-primary btn-lg" type="button" id="quizRestartBtn">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 5.3M4 5v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              إعادة الاختبار
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-title">رحلة داخل عالم البناء الضوئي</p>
+      <p class="footer-sub">تجربة تعليمية تفاعلية — صُمّمت لطلاب يكتشفون عبقرية الطبيعة</p>
+      <p class="footer-note">جميع المحتويات للتعليم، والمحاكاة مبسطة لأغراض الشرح.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
